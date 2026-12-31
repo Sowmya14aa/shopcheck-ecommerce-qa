@@ -20,8 +20,8 @@ Automated end-to-end, network-mocking, idempotency, cross-browser/mobile, and ac
 | `cart-and-coupon.spec.ts` | Adds items to cart and removes an item cleanly | Cart badge, item removal, subtotal update, empty-cart box hidden |
 | `cart-and-coupon.spec.ts` | Quantity boundary: decreasing from `1` to `0` removes item | Lower boundary removes item safely |
 | `cart-and-coupon.spec.ts` | Quantity boundary: typing `0` removes item and exceeding max stock clamps | Upper boundary (`Laptop Stand`, stock `2`) clamps cleanly with warning |
-| `cart-and-coupon.spec.ts` | Applies valid coupon `SAVE10` with accurate decimal rounding | `3 × $19.99 = $59.97`, `10%` rounds half-up to `$6.00`, total `$53.97` |
-| `cart-and-coupon.spec.ts` | Rejects expired coupon `OLD20` | Shows expiry error, discount stays `-$0.00` |
+| `cart-and-coupon.spec.ts` | Applies valid coupon `SAVE10` with accurate decimal rounding | `3 × ₹1299.99 = ₹3899.97`, `10%` rounds half-up to `₹390.00`, total `₹3509.97` |
+| `cart-and-coupon.spec.ts` | Rejects expired coupon `OLD20` | Shows expiry error, discount stays `-₹0.00` |
 | `cart-and-coupon.spec.ts` | Rejects unknown coupon code (`FAKE99`) | Shows invalid message, total unchanged |
 | `payment-mocking.spec.ts` | `SUCCESS (200)` via `page.route()` | Confirmation card renders mocked Order ID, hides checkout form, clears cart |
 | `payment-mocking.spec.ts` | `DECLINED (402)` via `page.route()` | Shows decline alert, preserves cart, re-enables **Pay Now** |
@@ -40,7 +40,7 @@ Automated end-to-end, network-mocking, idempotency, cross-browser/mobile, and ac
 - **Passed:** **45**
 - **Failed:** **0**
 - **Flaky / Skipped:** **0**
-- **Total Duration:** **59.9s**
+- **Total Duration:** **1.2m**
 
 ### Automated Accessibility Scan (`@axe-core/playwright`, `wcag2a` + `wcag2aa`)
 
@@ -56,4 +56,4 @@ Automated end-to-end, network-mocking, idempotency, cross-browser/mobile, and ac
 
 | ID | Severity | Area | Finding | Fix & Regression Test |
 |---|---|---|---|---|
-| `BUG-001` | Medium (UI) | Cart & Checkout CSS | `.card { display: flex; }` and `.layout-two-col { display: grid; }` overrode the browser's default `[hidden] { display: none; }`, causing the "Your cart is empty" card and checkout form to stay visible simultaneously. Caught during visual screenshot review. | Added `[hidden] { display: none !important; }` in `demo-shop/public/styles.css` and added `toBeHidden()` assertions in `cart-and-coupon.spec.ts` and `payment-mocking.spec.ts`. Re-ran all 45 tests (`45 passed`, `59.9s`). |
+| `BUG-001` | Medium (UI) | Cart & Checkout CSS | `.card { display: flex; }` and `.layout-two-col { display: grid; }` overrode the browser's default `[hidden] { display: none; }`, causing the "Your cart is empty" card and checkout form to stay visible simultaneously. Caught during visual screenshot review. | Added `[hidden] { display: none !important; }` in `demo-shop/public/styles.css` and added `toBeHidden()` assertions in `cart-and-coupon.spec.ts` and `payment-mocking.spec.ts`. Re-ran all 45 tests (`45 passed`, `1.2m`). |

@@ -50,16 +50,16 @@ async function run() {
     await page.getByTestId('product-card-mouse').waitFor({ state: 'visible' });
     await page.screenshot({ path: path.join(outDir, '01-home-desktop.png'), fullPage: true });
 
-    // 2. Desktop Cart with 3x Wireless Mouse + SAVE10 coupon applied ($59.97 - $6.00 = $53.97)
-    await page.getByTestId('add-mouse').click();
-    await page.getByTestId('add-mouse').click();
-    await page.getByTestId('add-mouse').click();
+    // 2. Desktop Cart with 3x USB-C Hub + SAVE10 coupon applied (₹3899.97 - ₹390.00 = ₹3509.97)
+    await page.getByTestId('add-hub').click();
+    await page.getByTestId('add-hub').click();
+    await page.getByTestId('add-hub').click();
     await page.getByTestId('nav-cart').click();
     await page.getByTestId('coupon-input').fill('SAVE10');
     await page.getByTestId('apply-coupon-btn').click();
     await page.getByTestId('summary-total').waitFor({ state: 'visible' });
     await page.waitForFunction(
-      () => document.querySelector('[data-testid="summary-total"]')?.textContent === '$53.97'
+      () => document.querySelector('[data-testid="summary-total"]')?.textContent === '₹3509.97'
     );
     await page.screenshot({ path: path.join(outDir, '02-cart-save10.png'), fullPage: true });
 

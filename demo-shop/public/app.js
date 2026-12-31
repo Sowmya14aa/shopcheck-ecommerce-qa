@@ -5,7 +5,7 @@
  * Handles:
  *  - Loading products from GET /api/products
  *  - Cart state stored in localStorage
- *  - Exact integer-cent math to prevent floating-point rounding bugs
+ *  - Exact integer-paise math to prevent floating-point rounding bugs
  *  - Coupon validation via POST /api/coupon
  *  - Checkout submission with Idempotency-Key, double-click guard, and timeout
  */
@@ -70,31 +70,31 @@ function clearIdempotencyKey() {
   sessionStorage.removeItem(IDEMPOTENCY_KEY);
 }
 
-// Format cents as "$19.99"
-function formatMoney(cents) {
-  return `$${(cents / 100).toFixed(2)}`;
+// Format paise as "₹499.95"
+function formatMoney(paise) {
+  return `₹${(paise / 100).toFixed(2)}`;
 }
 
-// Calculate subtotal, discount, and total using integer cents
+// Calculate subtotal, discount, and total using integer paise
 function calculateTotals(cart, coupon) {
-  let subtotalCents = 0;
+  let subtotalPaise = 0;
   for (const item of cart) {
     const product = catalog.find((p) => p.id === item.id);
     if (product) {
-      subtotalCents += product.priceCents * item.qty;
+      subtotalPaise += product.pricePaise * item.qty;
     }
   }
 
-  let discountCents = 0;
+  let discountPaise = 0;
   if (coupon && coupon.discountPercent > 0) {
-    // Round half-up to nearest cent (e.g. 5997 * 10% = 599.7 -> 600 cents = $6.00)
-    discountCents = Math.round((subtotalCents * coupon.discountPercent) / 100);
+    // Round half-up to nearest paisa (e.g. 389997 * 10% = 38999.7 -> 39000 paise = ₹390.00)
+    discountPaise = Math.round((subtotalPaise * coupon.discountPercent) / 100);
   }
 
   return {
-    subtotalCents,
-    discountCents,
-    totalCents: Math.max(0, subtotalCents - discountCents)
+    subtotalPaise,
+    discountPaise,
+    totalPaise: Math.max(0, subtotalPaise - discountPaise)
   };
 }
 
@@ -147,7 +147,7 @@ function renderHomePage() {
       <h2 class="product-title">${product.name}</h2>
       <p class="product-desc">${product.description}</p>
       <div class="product-meta">
-        <span class="price" data-testid="price-${product.id}">${formatMoney(product.priceCents)}</span>
+        <span class="price" data-testid="price-${product.id}">${formatMoney(product.pricePaise)}</span>
         <span class="stock" data-testid="stock-${product.id}">Stock: ${product.stock}</span>
       </div>
       <button
@@ -251,7 +251,7 @@ function renderCartPage() {
     const product = catalog.find((p) => p.id === item.id);
     if (!product) continue;
 
-    const lineTotalCents = product.priceCents * item.qty;
+    const lineTotalPaise = product.pricePaise * item.qty;
     const row = document.createElement('div');
     row.className = 'cart-item';
     row.setAttribute('data-testid', `cart-item-${product.id}`);
@@ -259,8 +259,8 @@ function renderCartPage() {
     row.innerHTML = `
       <div class="cart-item-info">
         <h2>${product.name}</h2>
-        <p>${formatMoney(product.priceCents)} each · Max stock: ${product.stock}</p>
-        <p><strong>Line total:</strong> <span data-testid="line-total-${product.id}">${formatMoney(lineTotalCents)}</span></p>
+        <p>${formatMoney(product.pricePaise)} each · Max stock: ${product.stock}</p>
+        <p><strong>Line total:</strong> <span data-testid="line-total-${product.id}">${formatMoney(lineTotalPaise)}</span></p>
       </div>
       <div class="qty-controls">
         <button type="button" class="btn btn-secondary btn-sm" aria-label="Decrease quantity of ${product.name}" data-testid="dec-${product.id}">-</button>
@@ -297,9 +297,9 @@ function renderCartPage() {
 
   // Update Order Summary
   const totals = calculateTotals(cart, coupon);
-  document.getElementById('summary-subtotal').textContent = formatMoney(totals.subtotalCents);
-  document.getElementById('summary-discount').textContent = `-${formatMoney(totals.discountCents)}`;
-  document.getElementById('summary-total').textContent = formatMoney(totals.totalCents);
+  document.getElementById('summary-subtotal').textContent = formatMoney(totals.subtotalPaise);
+  document.getElementById('summary-discount').textContent = `-${formatMoney(totals.discountPaise)}`;
+  document.getElementById('summary-total').textContent = formatMoney(totals.totalPaise);
 
   const discountLabel = document.getElementById('discount-label');
   const removeCouponBtn = document.getElementById('remove-coupon-btn');
@@ -399,15 +399,15 @@ function renderCheckoutPage() {
     line.className = 'summary-row';
     line.innerHTML = `
       <span>${item.qty} × ${product.name}</span>
-      <span>${formatMoney(product.priceCents * item.qty)}</span>
+      <span>${formatMoney(product.pricePaise * item.qty)}</span>
     `;
     itemsEl.appendChild(line);
   }
 
   const totals = calculateTotals(cart, coupon);
-  document.getElementById('checkout-subtotal').textContent = formatMoney(totals.subtotalCents);
-  document.getElementById('checkout-discount').textContent = `-${formatMoney(totals.discountCents)}`;
-  document.getElementById('checkout-total').textContent = formatMoney(totals.totalCents);
+  document.getElementById('checkout-subtotal').textContent = formatMoney(totals.subtotalPaise);
+  document.getElementById('checkout-discount').textContent = `-${formatMoney(totals.discountPaise)}`;
+  document.getElementById('checkout-total').textContent = formatMoney(totals.totalPaise);
   document.getElementById('checkout-discount-label').textContent = coupon
     ? `Discount (${coupon.code})`
     : 'Discount';
@@ -492,7 +492,7 @@ function wireCheckoutForm() {
 
       // SUCCESS: Show confirmation and clear cart + idempotency key for next order
       document.getElementById('confirm-order-id').textContent = data.orderId;
-      document.getElementById('confirm-total').textContent = `$${Number(data.total).toFixed(2)}`;
+      document.getElementById('confirm-total').textContent = `₹${Number(data.total).toFixed(2)}`;
       document.getElementById('confirm-key').textContent = data.idempotencyKey || idempotencyKey;
       document.getElementById('order-confirmation').hidden = false;
       document.getElementById('checkout-layout').hidden = true;

@@ -11,7 +11,7 @@ import { CheckoutPage } from '../pages/CheckoutPage';
  * SERVER ERROR (500) WITHOUT modifying or breaking the real server!
  */
 test.describe('Payment Mocking with page.route()', () => {
-  // Helper: put 1 Wireless Mouse ($19.99) in cart and open checkout
+  // Helper: put 1 Wireless Mouse (₹499.95) in cart and open checkout
   async function goToCheckoutWithItem(page: Page) {
     const home = new HomePage(page);
     const cart = new CartPage(page);
@@ -34,7 +34,7 @@ test.describe('Payment Mocking with page.route()', () => {
         body: JSON.stringify({
           orderId: 'ORD-MOCK-200',
           status: 'confirmed',
-          total: 19.99,
+          total: 499.95,
           idempotencyKey: 'mock-key-200'
         })
       });
@@ -47,7 +47,7 @@ test.describe('Payment Mocking with page.route()', () => {
     await expect(page.locator('#checkout-layout')).toBeHidden();
     await expect(page.getByTestId('empty-checkout')).toBeHidden();
     await expect(checkout.confirmOrderId).toHaveText('ORD-MOCK-200');
-    await expect(checkout.confirmTotal).toHaveText('$19.99');
+    await expect(checkout.confirmTotal).toHaveText('₹499.95');
     await expect(page.getByTestId('cart-count')).toHaveText('0');
   });
 

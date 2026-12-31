@@ -11,7 +11,7 @@ import { CartPage } from '../pages/CartPage';
  *  - Valid coupon (SAVE10 -> 10% off)
  *  - Expired coupon (OLD20 -> rejected)
  *  - Invalid coupon code (rejected)
- *  - Decimal & rounding accuracy ($19.99 x 3 = $59.97, 10% = $6.00, total = $53.97)
+ *  - Decimal & rounding accuracy (₹1299.99 x 3 = ₹3899.97, 10% = ₹390.00, total = ₹3509.97)
  */
 test.describe('Cart & Coupon Math', () => {
   test('adds items to cart and removes an item cleanly', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('Cart & Coupon Math', () => {
     await cart.removeItem('stand');
     await expect(page.getByTestId('cart-item-stand')).toBeHidden();
     await expect(home.cartCountBadge).toHaveText('1');
-    await expect(cart.subtotal).toHaveText('$19.99');
+    await expect(cart.subtotal).toHaveText('₹499.95');
   });
 
   test('quantity boundary: decreasing from 1 to 0 removes item', async ({ page }) => {
@@ -67,7 +67,7 @@ test.describe('Cart & Coupon Math', () => {
     await cart.setQuantity('stand', 9);
     await expect(page.getByTestId('qty-stand')).toHaveValue('2');
     await expect(cart.statusBanner).toContainText('Maximum stock reached for Laptop Stand (2 available).');
-    await expect(cart.subtotal).toHaveText('$69.00'); // 2 x $34.50 = $69.00
+    await expect(cart.subtotal).toHaveText('₹1799.00'); // 2 x ₹899.50 = ₹1799.00
 
     // Now type 0 directly -> app should remove the item
     await cart.setQuantity('stand', 0);
@@ -79,21 +79,21 @@ test.describe('Cart & Coupon Math', () => {
     const cart = new CartPage(page);
 
     await home.open();
-    // Wireless Mouse is $19.99 -> add 3 so subtotal is $59.97
-    await home.addProduct('mouse');
-    await home.addProduct('mouse');
-    await home.addProduct('mouse');
+    // USB-C Hub is ₹1299.99 -> add 3 so subtotal is ₹3899.97
+    await home.addProduct('hub');
+    await home.addProduct('hub');
+    await home.addProduct('hub');
     await home.goToCart();
 
     // Verify exact subtotal before coupon
-    await expect(cart.subtotal).toHaveText('$59.97');
+    await expect(cart.subtotal).toHaveText('₹3899.97');
 
-    // Apply SAVE10: 10% of 5997 cents = 599.7 cents -> rounds to 600 cents ($6.00)
+    // Apply SAVE10: 10% of 389997 paise = 38999.7 paise -> rounds to 39000 paise (₹390.00)
     await cart.applyCoupon('SAVE10');
     await expect(cart.couponFeedback).toContainText('SAVE10 applied');
-    await expect(cart.discount).toHaveText('-$6.00');
-    // Final total: $59.97 - $6.00 = $53.97
-    await expect(cart.total).toHaveText('$53.97');
+    await expect(cart.discount).toHaveText('-₹390.00');
+    // Final total: ₹3899.97 - ₹390.00 = ₹3509.97
+    await expect(cart.total).toHaveText('₹3509.97');
   });
 
   test('rejects expired coupon OLD20 and does not apply a discount', async ({ page }) => {
@@ -101,13 +101,13 @@ test.describe('Cart & Coupon Math', () => {
     const cart = new CartPage(page);
 
     await home.open();
-    await home.addProduct('keyboard'); // $49.95
+    await home.addProduct('keyboard'); // ₹2499.50
     await home.goToCart();
 
     await cart.applyCoupon('OLD20');
     await expect(cart.couponFeedback).toContainText('Coupon OLD20 has expired.');
-    await expect(cart.discount).toHaveText('-$0.00');
-    await expect(cart.total).toHaveText('$49.95');
+    await expect(cart.discount).toHaveText('-₹0.00');
+    await expect(cart.total).toHaveText('₹2499.50');
   });
 
   test('rejects unknown coupon code cleanly', async ({ page }) => {
@@ -115,12 +115,12 @@ test.describe('Cart & Coupon Math', () => {
     const cart = new CartPage(page);
 
     await home.open();
-    await home.addProduct('hub'); // $29.99
+    await home.addProduct('hub'); // ₹1299.99
     await home.goToCart();
 
     await cart.applyCoupon('FAKE99');
     await expect(cart.couponFeedback).toContainText('Invalid coupon code.');
-    await expect(cart.discount).toHaveText('-$0.00');
-    await expect(cart.total).toHaveText('$29.99');
+    await expect(cart.discount).toHaveText('-₹0.00');
+    await expect(cart.total).toHaveText('₹1299.99');
   });
 });

@@ -26,14 +26,14 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ---------------------------------------------------------------------------
-// In-memory data (prices stored in cents to avoid floating-point bugs)
+// In-memory data (prices stored in paise to avoid floating-point bugs)
 // ---------------------------------------------------------------------------
 const PRODUCTS = [
   {
     id: 'mouse',
     name: 'Wireless Mouse',
     description: 'Compact ergonomic mouse with silent clicks and USB receiver.',
-    priceCents: 1999, // $19.99
+    pricePaise: 49995, // ₹499.95
     stock: 5,
     category: 'Accessories',
     image: '/images/mouse.svg',
@@ -43,7 +43,7 @@ const PRODUCTS = [
     id: 'keyboard',
     name: 'Mechanical Keyboard',
     description: 'Tenkeyless tactile keyboard with crisp keystrokes and warm backlight.',
-    priceCents: 4995, // $49.95
+    pricePaise: 249950, // ₹2499.50
     stock: 3,
     category: 'Peripherals',
     image: '/images/keyboard.svg',
@@ -53,7 +53,7 @@ const PRODUCTS = [
     id: 'hub',
     name: 'USB-C Hub',
     description: 'Six-in-one aluminum adapter with HDMI, USB 3.0, and SD card reader.',
-    priceCents: 2999, // $29.99
+    pricePaise: 129999, // ₹1299.99
     stock: 4,
     category: 'Accessories',
     image: '/images/hub.svg',
@@ -63,7 +63,7 @@ const PRODUCTS = [
     id: 'stand',
     name: 'Laptop Stand',
     description: 'Foldable aluminum riser for comfortable eye-level posture.',
-    priceCents: 3450, // $34.50
+    pricePaise: 89950, // ₹899.50
     stock: 2,
     category: 'Desk Gear',
     image: '/images/stand.svg',
@@ -82,9 +82,9 @@ const COUPONS = {
 const ordersByKey = new Map();
 let nextOrderNumber = 1001;
 
-// Helper: Calculate subtotal, discount, and total using integer cents
+// Helper: Calculate subtotal, discount, and total using integer paise
 function calculateTotals(items, couponCode) {
-  let subtotalCents = 0;
+  let subtotalPaise = 0;
 
   for (const item of items) {
     const product = PRODUCTS.find((p) => p.id === item.id);
@@ -95,10 +95,10 @@ function calculateTotals(items, couponCode) {
     if (!Number.isInteger(qty) || qty < 1 || qty > product.stock) {
       return { error: `Invalid quantity (${qty}) for ${product.name}. Max stock is ${product.stock}.` };
     }
-    subtotalCents += product.priceCents * qty;
+    subtotalPaise += product.pricePaise * qty;
   }
 
-  let discountCents = 0;
+  let discountPaise = 0;
   let appliedCoupon = null;
 
   if (couponCode) {
@@ -110,17 +110,17 @@ function calculateTotals(items, couponCode) {
     if (coupon.status === 'expired') {
       return { error: coupon.message };
     }
-    // Round half-up to the nearest cent (e.g. 5997 * 10% = 599.7 -> 600 cents = $6.00)
-    discountCents = Math.round((subtotalCents * coupon.discountPercent) / 100);
+    // Round half-up to the nearest paisa (e.g. 389997 * 10% = 38999.7 -> 39000 paise = ₹390.00)
+    discountPaise = Math.round((subtotalPaise * coupon.discountPercent) / 100);
     appliedCoupon = normalized;
   }
 
-  const totalCents = Math.max(0, subtotalCents - discountCents);
+  const totalPaise = Math.max(0, subtotalPaise - discountPaise);
 
   return {
-    subtotalCents,
-    discountCents,
-    totalCents,
+    subtotalPaise,
+    discountPaise,
+    totalPaise,
     appliedCoupon
   };
 }
@@ -134,11 +134,11 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', app: 'ShopCheck Demo Shop' });
 });
 
-// Return catalog with prices formatted in dollars too for easy UI rendering
+// Return catalog with prices formatted in rupees too for easy UI rendering
 app.get('/api/products', (_req, res) => {
   const result = PRODUCTS.map((p) => ({
     ...p,
-    price: Number((p.priceCents / 100).toFixed(2))
+    price: Number((p.pricePaise / 100).toFixed(2))
   }));
   res.json(result);
 });
@@ -212,9 +212,9 @@ app.post('/api/checkout', (req, res) => {
     },
     items,
     couponCode: totals.appliedCoupon,
-    subtotal: Number((totals.subtotalCents / 100).toFixed(2)),
-    discount: Number((totals.discountCents / 100).toFixed(2)),
-    total: Number((totals.totalCents / 100).toFixed(2)),
+    subtotal: Number((totals.subtotalPaise / 100).toFixed(2)),
+    discount: Number((totals.discountPaise / 100).toFixed(2)),
+    total: Number((totals.totalPaise / 100).toFixed(2)),
     createdAt: new Date().toISOString()
   };
 

@@ -29,8 +29,8 @@ This quick guide helps a **Java-background CS fresher** explain every concept in
 > 1. **Client side:** On the first click of **Pay Now**, we set `isSubmittingPayment = true` and disable the button so rapid double-clicks only fire **1 request**.
 > 2. **Server side:** Every checkout attempt generates a unique `Idempotency-Key` header. The Express server stores processed keys in a `Map`. If a retry sends the same key, the server returns the original order (`duplicate: true`) instead of creating a second one."
 
-### Q3. Why did you store prices in integer cents instead of decimals?
-> "In JavaScript (and Java `double`), floating-point math can produce bugs like `19.99 * 3 = 59.970000000000006`. Storing prices in integer cents (`1999` for `$19.99`) and rounding discounts with `Math.round()` guarantees exact currency math — for example, `10%` off `$59.97` (`599.7` cents) cleanly rounds to `$6.00`, leaving a total of `$53.97`."
+### Q3. Why did you store prices in integer paise instead of decimals?
+> "In JavaScript (and Java `double`), floating-point math can produce bugs like `1299.99 * 3 = 3899.9700000000003`. Storing prices in integer paise (`129999` for `₹1299.99`) and rounding discounts with `Math.round()` avoids those bugs — for example, `10%` off `₹3899.97` (`38999.7` paise) rounds cleanly to `₹390.00`, giving a final total of `₹3509.97`."
 
 ### Q4. Why is `workers: 1` set in `playwright.config.ts`?
 > "Our lightweight demo backend holds orders in memory and resets them before the duplicate-order tests (`POST /api/reset`). Running with `workers: 1` prevents parallel tests from resetting each other's order count mid-assertion. With a real database and isolated test users, we could scale up to parallel workers."
