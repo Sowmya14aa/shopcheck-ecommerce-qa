@@ -176,8 +176,3 @@ Mobile view (`375x812`):
 
 Playwright HTML report:
 ![Playwright HTML report](docs/screenshots/06-playwright-html-report.png)
-
-## Other docs
-
-- `docs/TEST_PLAN.md` - full list of test cases and bug notes
-- `docs/INTERVIEW_GUIDE.md` - simple notes comparing Java/Selenium concepts to Playwright
