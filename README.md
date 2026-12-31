@@ -1,6 +1,12 @@
 # ShopCheck
 
+[![Playwright QA Tests](https://github.com/Sowmya14aa/shopcheck-ecommerce-qa/actions/workflows/playwright.yml/badge.svg)](https://github.com/Sowmya14aa/shopcheck-ecommerce-qa/actions/workflows/playwright.yml)
+[![Live Playwright Report](https://img.shields.io/badge/Playwright_Report-Live_on_GitHub_Pages-2ea44f)](https://sowmya14aa.github.io/shopcheck-ecommerce-qa/)
+
 A small e-commerce checkout testing project built with **Playwright** and **TypeScript**.
+
+- **Live Test Report (GitHub Pages):** https://sowmya14aa.github.io/shopcheck-ecommerce-qa/
+- **CI Runs (GitHub Actions):** https://github.com/Sowmya14aa/shopcheck-ecommerce-qa/actions
 
 I built this project to practice real-world QA automation scenarios — cart math, coupon edge cases, payment failure handling, duplicate order prevention, cross-browser/mobile checks, and basic accessibility scanning. Since my main background is **Java** (with basic React/TypeScript), I kept all code short, simple, and heavily commented without complicated TypeScript generics so it is easy to read and explain in an interview.
 
