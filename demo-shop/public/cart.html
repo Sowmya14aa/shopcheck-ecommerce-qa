@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopCheck Demo Store — Cart</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <span>ShopCheck Store</span>
+        <span class="brand-badge">QA Demo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Shop</a>
+        <a href="/cart.html" aria-current="page" data-testid="nav-cart">
+          Cart <span class="cart-badge" id="cart-count" data-testid="cart-count">0</span>
+        </a>
+        <a href="/checkout.html" data-testid="nav-checkout">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Your Shopping Cart</h1>
+      <p>Adjust quantities, apply a coupon code, and double-check rounded totals before checkout.</p>
+    </section>
+
+    <div id="status-banner" class="status-banner status-info" role="status" aria-live="polite" hidden data-testid="status-banner"></div>
+
+    <div id="empty-cart" class="card empty-state" hidden data-testid="empty-cart">
+      <h2>Your cart is empty</h2>
+      <p>Add a product from the catalog to start testing cart math and checkout.</p>
+      <div>
+        <a class="btn btn-primary" href="/">Browse Products</a>
+      </div>
+    </div>
+
+    <div id="cart-layout" class="layout-two-col" hidden>
+      <section class="card" aria-label="Cart Items">
+        <div id="cart-items" data-testid="cart-items"></div>
+      </section>
+
+      <aside class="card" aria-label="Coupon and Order Summary">
+        <h2 style="margin-top: 0;">Order Summary</h2>
+
+        <form id="coupon-form" style="margin-bottom: 16px;">
+          <div class="form-group">
+            <label for="coupon-input">Coupon Code</label>
+            <div class="coupon-row">
+              <input
+                type="text"
+                id="coupon-input"
+                name="coupon"
+                placeholder="e.g. SAVE10"
+                autocomplete="off"
+                data-testid="coupon-input"
+              />
+              <button type="submit" class="btn btn-secondary" data-testid="apply-coupon-btn">
+                Apply
+              </button>
+            </div>
+            <p class="coupon-hint">Try <strong>SAVE10</strong> (10% off) or <strong>OLD20</strong> (expired).</p>
+          </div>
+          <div id="coupon-feedback" role="status" aria-live="polite" data-testid="coupon-feedback"></div>
+          <button
+            type="button"
+            id="remove-coupon-btn"
+            class="btn btn-secondary btn-sm"
+            hidden
+            style="margin-top: 8px;"
+            data-testid="remove-coupon-btn"
+          >
+            Remove Coupon
+          </button>
+        </form>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="summary-subtotal" data-testid="summary-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row summary-discount">
+          <span id="discount-label">Discount</span>
+          <span id="summary-discount" data-testid="summary-discount">-$0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="summary-total" data-testid="summary-total">$0.00</span>
+        </div>
+
+        <a
+          href="/checkout.html"
+          class="btn btn-primary full-width"
+          style="margin-top: 14px;"
+          data-testid="proceed-checkout-btn"
+        >
+          Proceed to Checkout
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      ShopCheck Demo Shop — No real payments, no database, built for automated testing.
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

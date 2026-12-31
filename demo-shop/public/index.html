@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopCheck Demo Store — Home</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="/">
+        <span>ShopCheck Store</span>
+        <span class="brand-badge">QA Demo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" aria-current="page">Shop</a>
+        <a href="/cart.html" data-testid="nav-cart">
+          Cart <span class="cart-badge" id="cart-count" data-testid="cart-count">0</span>
+        </a>
+        <a href="/checkout.html" data-testid="nav-checkout">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Tech Essentials</h1>
+      <p>
+        A lightweight demo store built for Playwright checkout QA testing. Add items to your cart,
+        try coupons <strong>SAVE10</strong> (valid) or <strong>OLD20</strong> (expired), and verify checkout safety.
+      </p>
+    </section>
+
+    <div id="status-banner" class="status-banner status-info" role="status" aria-live="polite" hidden data-testid="status-banner"></div>
+
+    <section aria-label="Product Catalog">
+      <div id="product-grid" class="product-grid" data-testid="product-grid">
+        <p>Loading products...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      ShopCheck Demo Shop — No real payments, no database, built for automated testing.
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

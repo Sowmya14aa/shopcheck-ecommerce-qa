@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Wireless Mouse">
+  <rect width="240" height="160" rx="12" fill="#eff6ff"/>
+  <rect x="86" y="34" width="68" height="92" rx="34" fill="#1d4ed8"/>
+  <rect x="92" y="40" width="56" height="80" rx="28" fill="#2563eb"/>
+  <line x1="120" y1="40" x2="120" y2="74" stroke="#dbeafe" stroke-width="3"/>
+  <rect x="116" y="52" width="8" height="16" rx="4" fill="#dbeafe"/>
+  <circle cx="120" cy="100" r="3" fill="#93c5fd"/>
+</svg>

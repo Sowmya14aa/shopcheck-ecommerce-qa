@@ -1,0 +1,19 @@
+{
+  "name": "shopcheck-playwright-tests",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Playwright + TypeScript QA suite for ShopCheck",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:a11y": "playwright test tests/accessibility.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.51.1",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

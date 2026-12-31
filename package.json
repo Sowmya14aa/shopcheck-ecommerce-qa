@@ -1,0 +1,11 @@
+{
+  "name": "shopcheck-ecommerce-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShopCheck — E-Commerce Checkout QA Automation (Playwright + TypeScript + Network Mocking + Accessibility)",
+  "scripts": {
+    "start:shop": "npm --prefix demo-shop start",
+    "test": "npm --prefix playwright-tests test",
+    "report": "npm --prefix playwright-tests run report"
+  }
+}

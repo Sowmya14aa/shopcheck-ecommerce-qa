@@ -1,0 +1,12 @@
+{
+  "name": "shopcheck-demo-shop",
+  "version": "1.0.0",
+  "description": "Lightweight, no-database demo e-commerce app for ShopCheck Playwright QA tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
